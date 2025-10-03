@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Search, Bell, User, Sparkles, Zap, X, Settings, LogOut, Building, Mail, Phone, MapPin, Calendar, Edit, Save, Clock, CheckCircle, AlertTriangle, Info } from 'lucide-react';
+import { Search, Bell, User, Sparkles, Zap, X, Settings, LogOut, Building, Mail, Phone, MapPin, Calendar, CreditCard as Edit, Save, Clock, CheckCircle, AlertTriangle, Info } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { useOrganization } from '../contexts/OrganizationContext';
 import { useNotifications } from '../contexts/NotificationContext';
