@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { LanguageProvider } from './contexts/LanguageContext';
 import { OrganizationProvider } from './contexts/OrganizationContext';
+import { NotificationProvider } from './contexts/NotificationContext';
 import { useAuth } from './contexts/AuthContext'; // Import useAuth
 import LandingPage from './components/LandingPage';
 import Sidebar from './components/Sidebar';
@@ -128,23 +129,25 @@ function App() {
   return (
     <LanguageProvider>
       <OrganizationProvider>
-        <div className="min-h-screen bg-mesh flex">
-          <Sidebar activeView={activeView} onViewChange={setActiveView} />
-          <div className="flex-1 flex flex-col lg:ml-0">
-            <Header 
-              searchTerm={searchTerm} 
-              onSearchChange={setSearchTerm}
-              activeView={activeView}
-              onViewChange={setActiveView}
-              onLogout={handleLogout}
-            />
-            <main className="flex-1 overflow-auto p-4 lg:p-6">
-              <div className="max-w-7xl mx-auto">
-                {renderContent()}
-              </div>
-            </main>
+        <NotificationProvider>
+          <div className="min-h-screen bg-mesh flex">
+            <Sidebar activeView={activeView} onViewChange={setActiveView} />
+            <div className="flex-1 flex flex-col lg:ml-0">
+              <Header
+                searchTerm={searchTerm}
+                onSearchChange={setSearchTerm}
+                activeView={activeView}
+                onViewChange={setActiveView}
+                onLogout={handleLogout}
+              />
+              <main className="flex-1 overflow-auto p-4 lg:p-6">
+                <div className="max-w-7xl mx-auto">
+                  {renderContent()}
+                </div>
+              </main>
+            </div>
           </div>
-        </div>
+        </NotificationProvider>
       </OrganizationProvider>
     </LanguageProvider>
   );
